@@ -1,4 +1,4 @@
-﻿package com.aeromaint.domain;
+package com.aeromaint.domain;
 
 import jakarta.persistence.*;
 import lombok.Getter;

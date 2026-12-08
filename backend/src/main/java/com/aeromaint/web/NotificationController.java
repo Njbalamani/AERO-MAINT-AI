@@ -1,4 +1,4 @@
-﻿package com.aeromaint.web;
+package com.aeromaint.web;
 
 import com.aeromaint.service.NotificationService;
 import org.springframework.http.ResponseEntity;

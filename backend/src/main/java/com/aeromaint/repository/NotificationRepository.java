@@ -1,4 +1,4 @@
-﻿package com.aeromaint.repository;
+package com.aeromaint.repository;
 
 import com.aeromaint.domain.Notification;
 import org.springframework.data.jpa.repository.JpaRepository;

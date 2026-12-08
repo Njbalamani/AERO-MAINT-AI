@@ -1,4 +1,4 @@
-﻿name: AeroMaint AI
+name: AeroMaint AI
 
 services:
   postgres:

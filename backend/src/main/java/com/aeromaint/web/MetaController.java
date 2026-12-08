@@ -1,4 +1,4 @@
-﻿package com.aeromaint.web;
+package com.aeromaint.web;
 
 import com.aeromaint.domain.Enums.*;
 import org.springframework.web.bind.annotation.GetMapping;

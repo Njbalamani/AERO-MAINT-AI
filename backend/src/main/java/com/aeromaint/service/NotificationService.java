@@ -1,4 +1,4 @@
-﻿package com.aeromaint.service;
+package com.aeromaint.service;
 
 import com.aeromaint.domain.Notification;
 import com.aeromaint.domain.User;
