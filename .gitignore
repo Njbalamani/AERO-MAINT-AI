@@ -1,36 +1,36 @@
-# --- Java / Maven ---
-backend/target/
+﻿# --- Java / Maven ---
+**/backend/target/
 *.class
 *.jar
 *.war
-.mvn/wrapper/maven-wrapper.jar
-backend/.mvn/
+**/.mvn/wrapper/maven-wrapper.jar
+**/backend/.mvn/
 
 # --- Node / React ---
-frontend/node_modules/
-frontend/dist/
-frontend/.vite/
+**/frontend/node_modules/
+**/frontend/dist/
+**/frontend/.vite/
 npm-debug.log*
 yarn-error.log*
 
 # --- Python / ML ---
-ml-service/__pycache__/
-ml-service/**/__pycache__/
-ml-service/.pytest_cache/
-ml-service/.venv/
-ml-service/venv/
+**/ml-service/__pycache__/
+**/ml-service/**/__pycache__/
+**/ml-service/.pytest_cache/
+**/ml-service/.venv/
+**/ml-service/venv/
 *.pyc
-ml-service/models/*.joblib
-ml-service/models/*.pkl
-ml-service/data/*.csv
-!ml-service/data/.gitkeep
+**/ml-service/models/*.joblib
+**/ml-service/models/*.pkl
+**/ml-service/data/*.csv
+!**/ml-service/data/.gitkeep
 
 # --- Env / secrets ---
 .env
 .env.local
 *.env
-backend/uploads/
-backend/secrets/
+**/backend/uploads/
+**/backend/secrets/
 !*.env.example
 
 # --- IDE / OS ---
@@ -43,9 +43,3 @@ Thumbs.db
 # --- Logs / runtime ---
 *.log
 logs/
-/frontend/node_modules
-/frontend/dist
-/backend/target
-/.env
-*.log
-.DS_Store

@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: backend
+        working-directory: Aero-Maint-AI/backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -24,14 +24,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontend
+        working-directory: Aero-Maint-AI/frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: Aero-Maint-AI/frontend/package-lock.json
       - name: Install
         run: npm ci
       - name: Build
