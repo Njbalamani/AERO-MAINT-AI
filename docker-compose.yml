@@ -1,0 +1,62 @@
+﻿name: AeroMaint AI
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aeromaint-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aeromaint}
+      POSTGRES_USER: ${POSTGRES_USER:-aeromaint}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-postgres}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - aeromaint_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aeromaint} -d ${POSTGRES_DB:-aeromaint}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: aeromaint-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - aeromaint_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    container_name: aeromaint-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-aeromaint}
+      DB_USERNAME: ${POSTGRES_USER:-aeromaint}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-change-me-postgres}
+      REDIS_HOST: redis
+      REDIS_PORT_NUMBER: 6379
+      JWT_SECRET: ${JWT_SECRET:-CHANGE_ME_TO_A_LONG_RANDOM_SECRET_AT_LEAST_64_CHARS_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      ML_SERVICE_URL: ${ML_SERVICE_URL:-http://localhost:8000}
+      SEED_DATA: ${SEED_DATA:-true}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    restart: unless-stopped
+
+volumes:
+  aeromaint_pgdata:
+  aeromaint_redisdata:
