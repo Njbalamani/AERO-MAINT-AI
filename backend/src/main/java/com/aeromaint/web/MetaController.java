@@ -22,13 +22,13 @@ public class MetaController {
         m.put("workOrderTypes", names(WorkOrderType.values()));
         m.put("workOrderPriorities", names(WorkOrderPriority.values()));
         m.put("inspectionStatuses", names(InspectionStatus.values()));
-        m.put("inspectionResults", names(InspectionResult.values()));
         m.put("alertSeverities", names(AlertSeverity.values()));
         m.put("alertStatuses", names(AlertStatus.values()));
         m.put("predictionSeverities", names(PredictionSeverity.values()));
         m.put("componentStatuses", names(ComponentStatus.values()));
         m.put("componentCategories", names(ComponentCategory.values()));
-        m.put("partCategories", names(PartCategory.values()));
+        m.put("partStatuses", names(PartStatus.values()));
+        m.put("maintenanceTypes", names(MaintenanceType.values()));
         return m;
     }
 

@@ -52,7 +52,7 @@ public class AlertService {
         ));
         try {
             String title = severity.name() + " alert" + (aircraft != null ? " - " + aircraft.getRegistration() : "");
-            notificationService.notifyOrg(severity == AlertSeverity.CRITICAL || severity == AlertSeverity.HIGH ? "ALERT" : "WARNING",
+            notificationService.notifyOrg(severity == AlertSeverity.CRITICAL ? "ALERT" : "WARNING",
                     title, message, "Alert", alert.getId());
         } catch (Exception ignored) { /* notification is best-effort */ }
         return alert;
