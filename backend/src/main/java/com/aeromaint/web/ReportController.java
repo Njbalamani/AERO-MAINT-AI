@@ -77,7 +77,7 @@ public class ReportController {
         Long orgId = SecurityUtils.orgId();
         List<MaintenancePrediction> list = predictionRepository.findByOrganizationIdOrderByCreatedAtDesc(orgId);
         StringBuilder sb = new StringBuilder();
-        sb.append("id,aircraft,component,rul_hours,severity,failure_probability,confidence,status,created_at\n");
+        sb.append("id,aircraft,component,rul_hours,severity,failure_probability,anomaly_score,source,model_version,created_at\n");
         for (MaintenancePrediction p : list) {
             sb.append(p.getId()).append(',')
               .append(csv(p.getAircraft() == null ? "" : p.getAircraft().getRegistration())).append(',')
@@ -85,8 +85,9 @@ public class ReportController {
               .append(p.getRulHours() == null ? "" : p.getRulHours()).append(',')
               .append(csv(p.getSeverity().name())).append(',')
               .append(p.getFailureProbability() == null ? "" : p.getFailureProbability()).append(',')
-              .append(p.getConfidence() == null ? "" : p.getConfidence()).append(',')
-              .append(csv(p.getStatus())).append(',')
+              .append(p.getAnomalyScore() == null ? "" : p.getAnomalyScore()).append(',')
+              .append(csv(p.getSource())).append(',')
+              .append(csv(p.getModelVersion())).append(',')
               .append(p.getCreatedAt() == null ? "" : p.getCreatedAt()).append('\n');
         }
         return csvFile("predictions-report-" + LocalDate.now() + ".csv", sb.toString());
@@ -97,7 +98,7 @@ public class ReportController {
         Long orgId = SecurityUtils.orgId();
         List<SparePart> list = partRepository.findByOrganizationIdOrderByPartNumberAsc(orgId);
         StringBuilder sb = new StringBuilder();
-        sb.append("part_number,name,category,location,stock,min_stock,unit_cost,lead_time_days,below_minimum\n");
+        sb.append("part_number,name,category,location,stock,min_stock,unit_cost,status,below_minimum\n");
         for (SparePart p : list) {
             boolean below = p.getMinimumStock() != null && p.getQuantityOnHand() <= p.getMinimumStock();
             sb.append(csv(p.getPartNumber())).append(',')
@@ -107,7 +108,7 @@ public class ReportController {
               .append(p.getQuantityOnHand()).append(',')
               .append(p.getMinimumStock() == null ? "" : p.getMinimumStock()).append(',')
               .append(p.getUnitCost() == null ? "" : p.getUnitCost()).append(',')
-              .append(p.getLeadTimeDays() == null ? "" : p.getLeadTimeDays()).append(',')
+              .append(csv(p.getStatus().name())).append(',')
               .append(below).append('\n');
         }
         return csvFile("inventory-report-" + LocalDate.now() + ".csv", sb.toString());
